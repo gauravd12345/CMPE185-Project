@@ -1,0 +1,428 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "CMPE 185 Fall 2026 group project"
+    "Autonomous indoor delivery with LiDAR localization and navigation"
+    "Release 4.0.0: calibrated e-puck drive model and verified nominal route"
+  ]
+  title "CMPE 185 Autonomous Indoor Delivery"
+}
+Viewpoint {
+  fieldOfView 0.75
+  orientation -0.6038870336116589 0.5751423555193466 0.5518439285915618 2.173799719615729
+  position -0.006293418562535624 1.8266923296321225 14.991997567769804
+}
+Background {
+  skyColor [
+    0.86 0.9 0.94
+  ]
+}
+DirectionalLight {
+  direction -0.3 -0.2 -1
+  intensity 1.2
+}
+DEF FLOOR Solid {
+  translation 0 0 -0.025
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.82 0.84 0.86
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 8.2 6.2 0.05
+      }
+    }
+  ]
+  name "floor"
+  boundingObject Box {
+    size 8.2 6.2 0.05
+  }
+  locked TRUE
+}
+Solid {
+  translation -4 0 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.34 0.43
+        roughness 0.7
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 6 0.35
+      }
+    }
+  ]
+  name "west wall"
+  boundingObject Box {
+    size 0.1 6 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 4 0 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.34 0.43
+        roughness 0.7
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 6 0.35
+      }
+    }
+  ]
+  name "east wall"
+  boundingObject Box {
+    size 0.1 6 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 0 3 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.34 0.43
+        roughness 0.7
+        metalness 0
+      }
+      geometry Box {
+        size 8 0.1 0.35
+      }
+    }
+  ]
+  name "north wall"
+  boundingObject Box {
+    size 8 0.1 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 0 -3 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.34 0.43
+        roughness 0.7
+        metalness 0
+      }
+      geometry Box {
+        size 8 0.1 0.35
+      }
+    }
+  ]
+  name "south wall"
+  boundingObject Box {
+    size 8 0.1 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation -3.3 -0.6 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.49 0.56
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 1.4 0.1 0.35
+      }
+    }
+  ]
+  name "corridor lower west"
+  boundingObject Box {
+    size 1.4 0.1 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 0 -0.6 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.49 0.56
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 2.8 0.1 0.35
+      }
+    }
+  ]
+  name "corridor lower center"
+  boundingObject Box {
+    size 2.8 0.1 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 3.3 -0.6 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.49 0.56
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 1.4 0.1 0.35
+      }
+    }
+  ]
+  name "corridor lower east"
+  boundingObject Box {
+    size 1.4 0.1 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation -3.3 0.6 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.49 0.56
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 1.4 0.1 0.35
+      }
+    }
+  ]
+  name "corridor upper west"
+  boundingObject Box {
+    size 1.4 0.1 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 0 0.6 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.49 0.56
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 2.8 0.1 0.35
+      }
+    }
+  ]
+  name "corridor upper center"
+  boundingObject Box {
+    size 2.8 0.1 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 3.3 0.6 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.49 0.56
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 1.4 0.1 0.35
+      }
+    }
+  ]
+  name "corridor upper east"
+  boundingObject Box {
+    size 1.4 0.1 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 0 -1.8 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.49 0.56
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 2.4 0.35
+      }
+    }
+  ]
+  name "south room divider"
+  boundingObject Box {
+    size 0.1 2.4 0.35
+  }
+  locked TRUE
+}
+Solid {
+  translation 0 1.8 0.175
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.49 0.56
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 2.4 0.35
+      }
+    }
+  ]
+  name "north room divider"
+  boundingObject Box {
+    size 0.1 2.4 0.35
+  }
+  locked TRUE
+}
+Pose {
+  translation -3.2 -2.2 0.006
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+        roughness 0.9
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.01
+        radius 0.18
+      }
+    }
+  ]
+}
+Pose {
+  translation -3.2 2.2 0.006
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.12 0.38 0.85
+        roughness 0.8
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.01
+        radius 0.18
+      }
+    }
+  ]
+}
+Pose {
+  translation 1.3 2.2 0.006
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.68 0.3
+        roughness 0.8
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.01
+        radius 0.18
+      }
+    }
+  ]
+}
+Pose {
+  translation 3.2 -2.2 0.006
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.48 0.1
+        roughness 0.8
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.01
+        radius 0.18
+      }
+    }
+  ]
+}
+DEF DYNAMIC_BLOCK Solid {
+  translation 0 0 0.18
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.82 0.08 0.08
+        roughness 0.65
+        metalness 0
+      }
+      geometry Box {
+        size 0.45 0.45 0.36
+      }
+    }
+  ]
+  name "movable unexpected obstacle"
+  boundingObject Box {
+    size 0.45 0.45 0.36
+  }
+  locked TRUE
+}
+DEF STUDENT_ROBOT E-puck {
+  hidden position_0_0 1382.4175479473092
+  hidden position_0_1 1374.2451265593368
+  hidden rotation_1 0 1 0 0.11678036780020605
+  hidden rotation_2 0 0.9999999999999999 0 4.510729594186916
+  translation -3.2 -2.2 0.006
+  rotation 0 0 1 0
+  name "CMPE185 e-puck"
+  controller "project_starter"
+  version "2"
+  emitter_channel 7
+  receiver_channel 7
+  turretSlot [
+    Pose {
+      translation 0 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.1 0.12
+            roughness 0.5
+            metalness 0.1
+          }
+          geometry Cylinder {
+            height 0.018
+            radius 0.022
+          }
+        }
+        Lidar {
+          horizontalResolution 360
+          fieldOfView 6.283185
+          verticalFieldOfView 0.1
+          numberOfLayers 1
+          near 0.02
+          minRange 0.05
+          maxRange 4
+          noise 0.002
+          resolution 0.005
+        }
+        Display {
+          name "student display"
+          width 512
+          height 512
+        }
+      ]
+    }
+  ]
+}
+Robot {
+  children [
+    Receiver {
+      name "evaluation receiver"
+      channel 7
+    }
+  ]
+  name "evaluation supervisor"
+  controller "evaluation_supervisor"
+  supervisor TRUE
+}
