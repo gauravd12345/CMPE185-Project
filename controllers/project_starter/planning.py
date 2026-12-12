@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from math import hypot, inf, sqrt
 from collections import defaultdict
+from occupancy_grid import OccupancyGrid
+
 
 import heapq
 
@@ -81,6 +83,27 @@ def astar(
                 
                 heapq.heappush(open_queue,(priority,neighbor))  
     return []  
+    
+    
+def cellToPoint(cellpath: list[tuple[int, int]], occupancy_grid)-> list[tuple[float, float]]:
+    
+    points: list[tuple[float,float]] = []
+    
+    for row, col in cellpath:
+        
+        points.append(occupancy_grid.cell_to_world(row, col))
+    
+    return points
+    
+def pointToCell(points: list[tuple[float, float]], occupancy_grid)-> list[tuple[int, int]]:
+
+    cell: list[tuple[int,int]] = []
+    
+    for x, y in points:
+        
+        cell.append(occupancy_grid.world_to_cell(x, y))
+    
+    return cell
         
 
 def simplify_world_path(path: list[tuple[float, float]], minimum_spacing: float = 0.15) -> list[tuple[float, float]]:
@@ -94,3 +117,9 @@ def simplify_world_path(path: list[tuple[float, float]], minimum_spacing: float 
     if len(path) > 1:
         simplified.append(path[-1])
     return simplified
+    
+  def pathPlan(occupancy_grid, start: tuple[float, float], goal: tuple[float, float])->list[tuple[float, float]]:
+      
+      cellToPoint(
+    
+
