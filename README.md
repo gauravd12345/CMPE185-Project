@@ -137,7 +137,15 @@ Known, expected results with the submitted code (the exact version used for all 
 
 ---
 
-## 7. Known limitations
+## 7. Running Required tests for Planning
+
+```bash
+python3 tests/test_planning.py
+```
+
+---
+
+## 8. Known limitations
 
 - **Symmetric building.** The world is exactly symmetric under a 180° rotation about its centre, and goals A and C are rotated copies of each other. Every LiDAR scan at a pose is identical to the scan at the rotated pose. After a kidnap the filter detects the disturbance and relocalizes, but with LiDAR and a static map alone it picks the true pose only about half the time. Otherwise it settles on the rotated twin and drives toward C instead of A.
 - **Map vs. world wall thickness.** The occupancy grid draws walls thicker than the simulated ones: about 0.05 m per side for interior walls, and 0.15 m for the top and right outer walls. The measurement model treats LiDAR hits up to 0.16 m inside a mapped wall as surface hits.
@@ -146,7 +154,7 @@ Known, expected results with the submitted code (the exact version used for all 
 
 ---
 
-## 8. Repository layout
+## 9. Repository layout
 
 ```
 config/             project_config.json (robot, controller, localization, evaluation)
