@@ -1,0 +1,15 @@
+file,scenario,method,particles,seed,notes
+run_20261211_202053.csv,nominal,particle_filter,fixed300,185,first full APF run; blocker pos 1
+run_20261211_202956.csv,blocked_pos2,particle_filter,fixed300,185,blocker moved to pos 2
+run_20261211_205727.csv,nominal,particle_filter,fixed300,187,
+run_20261211_211026.csv,blocked_pos3,particle_filter,fixed300,187,pos 3 during B->C; config said 186 but run used 187 (first estimate matches seed-187 run); stopped 20.2 cm from HOME so HOME not counted
+run_20261211_212439.csv,uncertain,particle_filter,fixed300,185,std 0.45/0.50; stopped after reaching A
+run_20261211_212839.csv,uncertain,particle_filter,fixed300,186,std 0.45/0.50; stopped after reaching A
+run_20261211_210916.csv,kidnapped,particle_filter,unknown,unknown,teammate run; K pressed at t=3.6 s (robot still at HOME); estimate never recovered (error grew to 4.2 m)
+run_20261211_211411.csv,kidnapped,particle_filter,unknown,unknown,teammate run; K at t=2.0 s; relocalized to the translated twin room (estimate offset exactly -4.0 m in x)
+run_20261211_211939.csv,kidnapped,particle_filter,unknown,unknown,teammate run; K at t=0.4 s; relocalized to the translated twin room (estimate offset exactly -4.0 m in x)
+run_20261211_213146.csv,nominal,odometry_only,none,none,stopped at 342 s; stuck in escape turns beside the centre blocker on A->B (odometry error ~6-7 cm)
+run_20261211_213958.csv,blocked_pos2,odometry_only,none,none,believed it reached B and C but was 28 cm from each (odometry error 9-18 cm); stuck in local-minimum/escape near (1.46;-0.51) from ~590 s; stopped at 650 s
+run_20261211_214920.csv,nominal,particle_filter,adaptive,185,adaptive KLD extension
+run_20261211_215606.csv,nominal,particle_filter,adaptive,186,adaptive KLD extension
+run_20261211_220258.csv,kidnapped,odometry_only,none,none,K at 245 s (robot already stuck beside centre blocker); error jumped to 2.7 m and never recovered (no correction in odometry)
